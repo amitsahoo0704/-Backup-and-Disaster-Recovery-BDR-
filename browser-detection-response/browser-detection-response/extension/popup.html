@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>BDR Telemetry</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="container">
+    <h2>BDR Telemetry</h2>
+    <div class="settings-panel">
+      <label for="backendBaseUrl">Backend Base URL</label>
+      <input id="backendBaseUrl" type="text" placeholder="VMware host backend, for example http://192.168.63.1:5050">
+      <label for="mirrorBackendBaseUrl">Kali Mirror URL</label>
+      <input id="mirrorBackendBaseUrl" type="text" placeholder="http://192.168.63.134:5000">
+      <label for="wazuhBridgeUrl">Wazuh Bridge URL</label>
+      <input id="wazuhBridgeUrl" type="text" placeholder="http://192.168.63.1:5501/wazuh-event">
+      <label for="deviceName">Device Name</label>
+      <input id="deviceName" type="text" placeholder="WIN10-VM">
+      <label for="userName">User Name</label>
+      <input id="userName" type="text" placeholder="Amit">
+      <div class="button-row">
+        <button id="saveSettingsBtn">Save Settings</button>
+      </div>
+      <div id="settingsStatus"></div>
+    </div>
+    <div class="button-row">
+      <button id="refreshBtn">Refresh</button>
+      <button id="clearBtn">Clear</button>
+    </div>
+    <div id="backendDiagnostics" class="settings-panel"></div>
+    <div id="telemetryList"></div>
+  </div>
+  <script src="popup.js"></script>
+</body>
+</html>

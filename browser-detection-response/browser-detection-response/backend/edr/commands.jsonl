@@ -1,0 +1,1 @@
+{"command_id": "9a5b1d11-9d60-4423-8810-bd2b085b986d", "event_id": "test-1", "action": "browser_warn_user", "target": "http://example.com/login", "message": "Suspicious site detected; proceed with caution.", "issued_at": "2026-04-19T17:46:43.109117Z", "status": "queued"}

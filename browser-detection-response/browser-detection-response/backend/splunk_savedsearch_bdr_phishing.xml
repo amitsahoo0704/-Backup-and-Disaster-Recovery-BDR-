@@ -1,0 +1,18 @@
+<savedsearch>
+  <title>BDR High-Confidence Phishing Alerts</title>
+  <search>index=bdr_telemetry sourcetype="bdr:telemetry" event_type="form_submit" risk_score&gt;0.9 | table _time,user_name,device_name,url,risk_score,reasons,app_domain</search>
+  <dispatch>
+    <cron_schedule>*/5 * * * *</cron_schedule>
+    <dispatch.now>false</dispatch.now>
+    <earliest_time>-5m@m</earliest_time>
+    <latest_time>now</latest_time>
+  </dispatch>
+  <alert>
+    <is_scheduled_alert>1</is_scheduled_alert>
+    <alert_type>always</alert_type>
+    <actions>
+      <action>email</action>
+    </actions>
+    <alert.severity>3</alert.severity>
+  </alert>
+</savedsearch>

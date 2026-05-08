@@ -1,0 +1,12 @@
+{
+  "bias": 0.0,
+  "base_weight": 1.2,
+  "features": {
+    "feature_login_keywords": 16.0,
+    "credential_submission": 25.0,
+    "is_executable_download": 30.0,
+    "feature_suspicious_tld": 10.0,
+    "feature_shortener_used": 10.0,
+    "feature_script_count": 1.0
+  }
+}

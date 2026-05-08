@@ -1,0 +1,20 @@
+{
+    "www.instagram.com": {
+        "visits": 2,
+        "average_risk": 35.0,
+        "blocked_count": 0,
+        "override_count": 0,
+        "trust_score": 36.89,
+        "blacklisted": false,
+        "last_seen": "2026-03-11"
+    },
+    "www.hackerrank.com": {
+        "visits": 1,
+        "average_risk": 0.0,
+        "blocked_count": 0,
+        "override_count": 0,
+        "trust_score": 52.77,
+        "blacklisted": false,
+        "last_seen": "2026-03-11"
+    }
+}

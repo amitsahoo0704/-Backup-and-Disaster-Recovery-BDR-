@@ -1,0 +1,335 @@
+Browser Telemetry Collection and 
+Active Response Module Design 
+Index 
+1. Introduction 
+2. Objectives 
+3. Overall Architecture 
+4. Browser Telemetry Collection 
+5. High-Value Telemetry Events 
+6. Telemetry Transfer Mechanisms 
+7. EDR Correlation Architecture 
+8. Browser Response Framework 
+9. Browser Response Decision Matrix 
+10. AI-Augmented Telemetry and Detection 
+11. AI-Driven Response Optimization 
+12. Security and Privacy Considerations 
+13. Implementation Roadmap 
+14. Conclusion 
+1. Introduction 
+This document describes the design of a Browser Telemetry Collection and Active Response 
+module that integrates with a Wazuh-based Endpoint Detection and Response (EDR) 
+platform. The module collects high-value browser events, transmits relevant telemetry to 
+the EDR agent and manager, and supports layered response actions at the browser, agent, 
+and XDR levels. 
+A significant portion of enterprise cyberattacks originate from web interactions. Industry 
+analyses indicate that roughly 60–80% of attacks involve the browser or web-based 
+delivery mechanisms at some stage of the attack chain 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+2. Objectives 
+Key objectives of the module include: 
+ Capture high-value browser telemetry without overwhelming the EDR pipeline 
+ Enable early detection of web-based threats 
+ Provide local browser responses for fast mitigation 
+ Enable coordinated responses from EDR agents and XDR platforms 
+ Use AI techniques to enhance telemetry prioritization and detection accuracy 
+3. Overall Architecture 
+The architecture integrates a browser extension, the Wazuh EDR agent, and a central 
+EDR/XDR management platform. The browser extension captures events and enforces 
+immediate responses. The EDR agent performs host-level monitoring and correlation. The 
+manager performs cross-endpoint correlation and orchestrates enterprise-wide response. Classification of attack sources in end point 
+Category Sources 
+Web-based browser, extensions 
+Messaging email, chat apps 
+Network exposure RDP, SMB, services 
+External media USB, external drives 
+Software supply chain  installers, updates 
+Cloud synchronization  OneDrive, Dropbox 
+Physical access direct device manipulation  
+3.1 Scope of work of BDR, EDR Manager and XDR 
+Layer Primary 
+role Main 
+scope of 
+responsib
+ility Typical 
+inputs Typical decisions Typical 
+actions What it 
+should not 
+own 
+BDR Immediat
+e 
+browser-
+native 
+detection 
+and 
+containm
+ent Detect 
+risky web 
+activity at 
+the point 
+of 
+interaction
+. Enforce 
+ultra-fast 
+controls 
+inside the 
+browser 
+before 
+host 
+compromi
+se 
+deepens. URL visits, 
+redirects, 
+download 
+metadata, 
+form 
+submission
+s, 
+script/API 
+usage, 
+extension 
+events, 
+malicious 
+domain lists  Is this 
+page/download/scri
+pt/form action 
+suspicious enough 
+for instant browser-
+side control? Block 
+navigation, 
+stop form 
+submission, 
+pause/canc
+el 
+download, 
+kill 
+tab/session
+, warn user, 
+clear 
+cookies/ses
+sion state Deep host 
+forensics, 
+cross-
+endpoint 
+correlation, 
+enterprise-
+wide 
+incident 
+orchestrati
+on 
+EDR 
+Mana
+ger Host and 
+endpoint-
+level 
+correlatio
+n and 
+response 
+coordinati
+on Correlate 
+browser 
+telemetry 
+with 
+endpoint 
+telemetry 
+such as 
+process 
+execution, 
+file 
+creation, 
+network 
+activity, 
+and 
+persistenc
+e behavior  Browser 
+logs from 
+agent, 
+endpoint 
+telemetry, 
+IOC hits, 
+detection 
+rules, 
+correlation 
+rules Did browser 
+behavior lead to 
+endpoint 
+compromise or 
+malicious execution 
+on this host? Quarantine 
+file, isolate 
+endpoint, 
+terminate 
+spawned 
+process, 
+enrich 
+alert, raise 
+incident, 
+push agent 
+actions Organizatio
+n-wide 
+multi-
+source 
+fusion 
+across 
+email, 
+cloud, 
+identity, 
+network, 
+SaaS, and 
+SIEM-scale 
+threat 
+graphing 
+XDR Enterpris
+e-wide 
+cross-Fuse 
+browser + 
+endpoint + Alerts/incid
+ents from 
+EDR, Is this part of a larger 
+attack chain across 
+users/endpoints/appGlobal 
+blocklists, 
+enterprise Fine-
+grained 
+browser 
+Layer Primary 
+role Main 
+scope of 
+responsib
+ility Typical 
+inputs Typical decisions Typical 
+actions What it 
+should not 
+own 
+domain 
+detection, 
+prioritizat
+ion, and 
+orchestrat
+ion identity + 
+email + 
+network + 
+cloud 
+signals. 
+Find 
+campaign-
+level 
+patterns 
+and 
+coordinate 
+broader 
+response identity 
+signals, 
+mail 
+security, 
+proxy/DNS, 
+firewall/ND
+R, cloud 
+telemetry, 
+threat intel  s? What response 
+playbook should be 
+launched across the 
+environment? hunting, 
+multi-
+endpoint 
+containmen
+t, 
+user/accou
+nt 
+suspension 
+workflows, 
+campaign-
+level 
+alerting, 
+SOC case 
+orchestrati
+on instrument
+ation and 
+low-level 
+endpoint 
+collection 
+logic 
+ 
+4. Browser Telemetry Collection 
+The browser extension collects telemetry in the following categories: 
+ Navigation events (URL visits, redirects) 
+ File downloads 
+ Script execution indicators 
+ Form submission events 
+ Extension installation events 
+ Suspicious API usage (WebAssembly, WebRTC, WebUSB) 
+ Interaction with known malicious domains 
+5. High-Value Telemetry Events 
+Only impactful events should be transmitted to avoid overwhelming the EDR platform. 
+ Navigation to suspicious or newly registered domains 
+ Redirect chains exceeding predefined thresholds 
+ Executable downloads 
+ Credential submission on unknown domains 
+ Drive-by download attempts 
+ Large WebAssembly execution 
+ Rapid multi-domain navigation indicative of malvertising 
+6. Telemetry Transfer Mechanisms 
+Telemetry from the browser extension can reach the EDR platform via two mechanisms. 
+ API-Based Transfer 
+ Log-Based Transfer via local JSON files monitored by the agent 
+7. EDR Correlation Architecture 
+Correlation is performed primarily at the EDR manager. Browser telemetry is correlated 
+with endpoint activities such as process execution, network connections, and file creation. 
+8. Browser Response Framework 
+Browser responses occur at three levels: local browser responses, agent-triggered 
+responses, and centrally orchestrated responses. 
+ Block navigation to malicious domains 
+ Cancel suspicious downloads 
+ Terminate browser tabs running malicious scripts 
+ Display user warnings 
+ Clear session cookies during hijacking attempts 
+9. Browser Response Decision Matrix 
+The response matrix defines which system component is responsible for responding to a 
+given event type. 
+ Phishing page detection – browser blocks form submission 
+ Executable download from suspicious domain – browser pauses download and agent 
+monitors execution 
+ Malicious script exploit – browser blocks execution and agent observes process 
+spawning 
+ Known ransomware payload – agent quarantines file and manager issues global alert 
+10. AI-Augmented Telemetry and Detection 
+Artificial intelligence can significantly improve the effectiveness of browser telemetry 
+analysis by prioritizing events and detecting anomalies. 
+ AI-based prioritization of browser events before transmission 
+ Behavioral anomaly detection on browsing patterns 
+ ML models identifying phishing indicators from page structure 
+ Detection of malicious JavaScript patterns using AI models 
+11. AI-Driven Response Optimization 
+AI can also guide response decisions by recommending actions based on threat context. 
+ Risk scoring of browser sessions 
+ Predictive blocking of suspicious domains 
+ Adaptive response selection depending on attack severity 
+ Learning from historical alerts to reduce false positives 
+12. Security and Privacy Considerations 
+Telemetry collection must respect privacy and minimize sensitive data capture. 
+ Avoid collecting full browsing histories 
+ Mask sensitive form fields 
+ Encrypt telemetry before transmission 
+ Allow configurable telemetry policies 
+13. Implementation Roadmap 
+A phased implementation strategy ensures manageable deployment. 
+ Phase 1 – Basic telemetry collection and log ingestion 
+ Phase 2 – EDR correlation rules and detection models 
+ Phase 3 – Browser active response implementation 
+ Phase 4 – AI-enhanced telemetry prioritization and detection 
+14. Conclusion 
+Integrating browser telemetry with EDR significantly enhances visibility into web-based 
+attack vectors. When combined with AI-driven prioritization and multi-layer response 
+mechanisms, the architecture enables faster and more accurate detection of threats 
+originating from the web. 

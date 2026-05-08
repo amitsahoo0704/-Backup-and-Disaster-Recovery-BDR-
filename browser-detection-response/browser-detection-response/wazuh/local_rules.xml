@@ -1,0 +1,120 @@
+<group name="bdr_browser,web,">
+  <rule id="100500" level="5">
+    <decoded_as>json</decoded_as>
+    <field name="integration">bdr_browser</field>
+    <description>BDR browser event received from local Wazuh bridge</description>
+  </rule>
+
+  <rule id="100501" level="10">
+    <if_sid>100500</if_sid>
+    <field name="severity">MEDIUM|medium|HIGH|high|CRITICAL|critical</field>
+    <description>BDR suspicious browser event detected</description>
+  </rule>
+
+  <rule id="100502" level="12">
+    <if_sid>100500</if_sid>
+    <field name="action_taken">WARN|warn|ALERT|alert|OBSERVE|observe</field>
+    <description>BDR browser event requires analyst attention</description>
+  </rule>
+
+  <rule id="100503" level="15">
+    <if_sid>100500</if_sid>
+    <field name="action_taken">BLOCK|block</field>
+    <description>BDR blocked malicious browser activity</description>
+  </rule>
+
+  <rule id="100504" level="13">
+    <if_sid>100500</if_sid>
+    <field name="event_type">tamper</field>
+    <description>BDR extension tamper event detected</description>
+  </rule>
+
+  <!-- ========================================== -->
+  <!-- ATTACK EXPLOITER DETECTION RULES           -->
+  <!-- ========================================== -->
+
+  <!-- Hadoop/YARN Exploiter Detection -->
+  <rule id="100510" level="15">
+    <if_sid>100500</if_sid>
+    <field name="event_type">hadoop_exploit</field>
+    <description>BDR: Hadoop/YARN Exploiter detected - YARN Resource Manager exploitation attempt</description>
+  </rule>
+
+  <!-- Log4Shell Exploiter Detection (CVE-2021-44228) -->
+  <rule id="100511" level="15">
+    <if_sid>100500</if_sid>
+    <field name="event_type">log4shell_exploit</field>
+    <description>BDR: Log4Shell Exploiter detected - JNDI injection attack via Log4j (CVE-2021-44228)</description>
+  </rule>
+
+  <!-- MSSQL Exploiter Detection -->
+  <rule id="100512" level="15">
+    <if_sid>100500</if_sid>
+    <field name="event_type">mssql_exploit</field>
+    <description>BDR: MSSQL Exploiter detected - SQL Server exploitation attempt</description>
+  </rule>
+
+  <!-- PowerShell Exploiter Detection -->
+  <rule id="100513" level="15">
+    <if_sid>100500</if_sid>
+    <field name="event_type">powershell_exploit</field>
+    <description>BDR: PowerShell Exploiter detected - PowerShell-based attack</description>
+  </rule>
+
+  <!-- RDP Exploiter Detection -->
+  <rule id="100514" level="15">
+    <if_sid>100500</if_sid>
+    <field name="event_type">rdp_exploit</field>
+    <description>BDR: RDP Exploiter detected - Remote Desktop Protocol exploitation</description>
+  </rule>
+
+  <!-- SMB Exploiter Detection -->
+  <rule id="100515" level="15">
+    <if_sid>100500</if_sid>
+    <field name="event_type">smb_exploit</field>
+    <description>BDR: SMB Exploiter detected - Server Message Block exploitation</description>
+  </rule>
+
+  <!-- SNMP Exploiter Detection -->
+  <rule id="100516" level="15">
+    <if_sid>100500</if_sid>
+    <field name="event_type">snmp_exploit</field>
+    <description>BDR: SNMP Exploiter detected - SNMP exploitation attempt</description>
+  </rule>
+
+  <!-- SSH Exploiter Detection -->
+  <rule id="100517" level="15">
+    <if_sid>100500</if_sid>
+    <field name="event_type">ssh_exploit</field>
+    <description>BDR: SSH Exploiter detected - Secure Shell exploitation attempt</description>
+  </rule>
+
+  <!-- WMI Exploiter Detection -->
+  <rule id="100518" level="15">
+    <if_sid>100500</if_sid>
+    <field name="event_type">wmi_exploit</field>
+    <description>BDR: WMI Exploiter detected - Windows Management Instrumentation exploitation</description>
+  </rule>
+
+  <!-- Zerologon Exploiter Detection (CVE-2020-1472) -->
+  <rule id="100519" level="15">
+    <if_sid>100500</if_sid>
+    <field name="event_type">zerologon_exploit</field>
+    <description>BDR: Zerologon Exploiter detected - Netlogon privilege escalation (CVE-2020-1472)</description>
+  </rule>
+
+  <!-- Generic Exploiter Detection Fallback -->
+  <rule id="100520" level="14">
+    <if_sid>100500</if_sid>
+    <field name="event_type">\*_exploit</field>
+    <description>BDR: Generic exploiter activity detected - Potential attack in progress</description>
+  </rule>
+
+  <!-- Correlation rule for multiple exploiter events from same source -->
+  <rule id="100521" level="15">
+    <if_sid>100510,100511,100512,100513,100514,100515,100516,100517,100518,100519</if_sid>
+    <frequency>3</frequency>
+    <timeframe>300</timeframe>
+    <description>BDR: Multiple exploiter events detected - Active attack campaign in progress</description>
+  </rule>
+</group>

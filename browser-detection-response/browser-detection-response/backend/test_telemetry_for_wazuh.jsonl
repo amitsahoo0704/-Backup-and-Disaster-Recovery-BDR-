@@ -1,0 +1,2 @@
+{"event_id": "test-1", "timestamp": "2026-04-19T19:00:00Z", "url": "http://example.com/login", "user_name": "alice", "feature_login_keywords": 1, "risk_level": "LOW", "reasons": ["Login/password keywords detected in URL"]}
+{"event_id": "test-2", "timestamp": "2026-04-19T19:01:00Z", "url": "http://malicious.example/", "user_name": "bob", "is_executable_download": true, "risk_level": "HIGH", "reasons": ["Executable download detected"]}

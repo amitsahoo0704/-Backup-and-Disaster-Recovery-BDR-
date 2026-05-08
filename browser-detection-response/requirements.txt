@@ -1,0 +1,6 @@
+Flask>=2.0
+psutil
+cryptography
+jsonschema
+PyJWT>=2.0
+fakeredis>=1.7.0

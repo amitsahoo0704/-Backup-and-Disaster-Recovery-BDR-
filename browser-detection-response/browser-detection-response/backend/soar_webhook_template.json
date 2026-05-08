@@ -1,0 +1,19 @@
+{
+  "event_id": "{{event_id}}",
+  "timestamp": "{{timestamp}}",
+  "correlation_id": "{{correlation_id}}",
+  "event_type": "{{event_type}}",
+  "log_category": "{{log_category}}",
+  "app_domain": "{{app_domain}}",
+  "url": "{{url}}",
+  "user_name": "{{user_name}}",
+  "device_name": "{{device_name}}",
+  "browser_name": "{{browser_name}}",
+  "risk_score": {{risk_score}},
+  "risk_level": "{{risk_level}}",
+  "reasons": {{reasons}},
+  "action_taken": "{{action_taken}}",
+  "raw_payload": "{{raw_payload_truncated}}",
+  "extension_version": "{{extension_version}}",
+  "edr_command_id": "{{edr_command_id}}"
+}

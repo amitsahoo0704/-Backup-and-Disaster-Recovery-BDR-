@@ -1,0 +1,32 @@
+{
+  "manifest_version": 3,
+  "name": "BDR Telemetry Monitor",
+  "version": "2.0.0",
+  "description": "Browser Detection and Response Extension",
+  "permissions": [
+    "tabs",
+    "webNavigation",
+    "downloads",
+    "storage",
+    "alarms",
+    "identity"
+  ],
+  "host_permissions": [
+    "<all_urls>",
+    "http://*/*",
+    "https://*/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_popup": "popup.html"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}

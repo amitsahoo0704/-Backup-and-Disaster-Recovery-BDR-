@@ -1,0 +1,11 @@
+{
+  "allowlist": [
+    "sanctioned.example.com",
+    "internal.company.com",
+    "chat.openai.com"
+  ],
+  "denylist": [
+    "malicious.example.net",
+    "untrusted-ai.com"
+  ]
+}
